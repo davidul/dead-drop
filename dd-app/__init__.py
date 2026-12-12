@@ -1,11 +1,10 @@
 import os
 
-from flask import (Flask, render_template)
+from flask import Flask, render_template
 
 
 def create_app(test_config=None):
     app = Flask(__name__, instance_relative_config=True)
-    print(app.config)
 
     if test_config is None:
         app.config.from_pyfile('config.py', silent=False)
@@ -18,7 +17,7 @@ def create_app(test_config=None):
         pass
 
     @app.route('/')
-    def hello_world():  # put application's code here
+    def index():
         return render_template('index.html')
 
     @app.route('/get/<path>')
@@ -28,8 +27,8 @@ def create_app(test_config=None):
     from . import db
     db.init_app(app)
 
-    # from . import auth
-    # app.register_blueprint(auth.bp)
+    from . import auth
+    app.register_blueprint(auth.bp)
 
     from . import drop
     app.register_blueprint(drop.bp)

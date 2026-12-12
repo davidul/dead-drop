@@ -1,15 +1,13 @@
-FROM python:3.11-rc-alpine3.16
+FROM python:3.12-alpine
 
-ADD ./dd-app /dd-app
-ADD ./requirements.txt /dd-app
-ADD ./run.sh /run.sh
-ADD ./instance /instance
+COPY requirements.txt /requirements.txt
+COPY dd-app /dd-app
+COPY instance /instance
+COPY run.sh /run.sh
 
-RUN chmod +x /run.sh
-RUN pip install -r /dd-app/requirements.txt
-RUN pip install gunicorn
+RUN chmod +x /run.sh \
+    && pip install --no-cache-dir -r /requirements.txt
 
 WORKDIR /
 
 CMD ["./run.sh"]
-#CMD ["gunicorn","-b", "0.0.0.0:8080","--log-level","debug", "dd-app:create_app()"]

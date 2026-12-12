@@ -26,18 +26,14 @@
         }
 
         function random_password() {
-            var chars = "ABCDEFGHIJKLMNOPQRSTUVWXTZabcdefghiklmnopqrstuvwxyz";
-            var nums = "0123456789";
-            var specials = "$#!@*&^_=";
-            const array = new Uint32Array(8)
-            window.crypto.getRandomValues(array)
-            let pwd = Array.from(array).map(x => chars[x % chars.length]).join('')
-            return pwd
+            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+            const bytes = new Uint32Array(16);
+            window.crypto.getRandomValues(bytes);
+            return Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
         }
 
-        function check_password() {
-            let pwd = document.getElementById("password")
-            pwd.value = random_password()
+        function generate_password() {
+            document.getElementById("password").value = random_password();
         }
 
         function send_data(payload) {
@@ -77,14 +73,14 @@
         <div class="col">
             <div class="p-3 w-50">
                 <label for="password">Password</label>
-                <input type="text" id="password" class="form-control">
+                <input type="password" id="password" class="form-control" autocomplete="new-password">
             </div>
         </div>
     </div>
     <div class="row gx-5">
         <div class="col">
             <div class="p-3 w-50">
-                <input type="button" class="btn btn-primary" value="Generate Password" onclick="check_password()">
+                <input type="button" class="btn btn-primary" value="Generate Password" onclick="generate_password()">
             </div>
         </div>
     </div>

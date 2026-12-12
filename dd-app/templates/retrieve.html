@@ -15,16 +15,17 @@
     <script>
         function pwd() {
             let passwd = document.getElementById("password").value
-            console.log(passwd)
             load_data(passwd)
         }
 
         function decrypt(payload, key) {
-            console.log(payload.trim())
-            console.log(key.trim())
             let message = CryptoJS.AES.decrypt(payload.trim(), key.trim())
-            console.log(message.toString(CryptoJS.enc.Utf8))
-            document.getElementById("message").innerText = message.toString(CryptoJS.enc.Utf8)
+            let plaintext = message.toString(CryptoJS.enc.Utf8)
+            if (plaintext === '') {
+                document.getElementById("message").innerText = 'Unable to decrypt: wrong password?'
+                return
+            }
+            document.getElementById("message").innerText = plaintext
         }
 
         function load_data(password) {
@@ -32,15 +33,16 @@
                     method: 'GET'
                 }
             )
-                .then(response => {
-                    return response.json()
-                })
+                .then(response => response.json())
                 .then(data => {
-                    console.log(data)
+                    if (!data['success']) {
+                        document.getElementById("message").innerText = data['error'] || 'Not found.'
+                        return
+                    }
                     decrypt(data['data'], password)
                 })
                 .catch((error) => {
-                    console.log(error)
+                    document.getElementById("message").innerText = 'Request failed.'
                 })
         }
     </script>
@@ -52,7 +54,7 @@
             <div class="row justify-content-center">
                 <div class="form-outline mb-3 w-25">
                     <label for="password" class="form-label">Password</label>
-                    <input type="email" class="form-control" id="password">
+                    <input type="password" class="form-control" id="password" autocomplete="current-password">
                 </div>
             </div>
             <div class="row justify-content-center">
@@ -62,7 +64,8 @@
             </div>
         </div>
 
-        <div class="container" id="message">
+        <div class="container">
+            <p id="message"></p>
         </div>
     </section>
 </body>

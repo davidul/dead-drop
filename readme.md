@@ -1,12 +1,12 @@
 # Dead drop
-Sample project written in Flask. 
+Sample project written in Flask.
 
-You can store text as encrypted payload in Sqllite database
+You can store text as encrypted payload in SQLite database
 and retrieve it via a URL and password or REST call.
 
 Password isn't stored anywhere, once lost, data are lost.
 
-SQLLite isn't protected by authentication, it is just a file.
+SQLite isn't protected by authentication, it is just a file.
 You can only protect it on the filesystem privileges.
 
 ## Init-db
@@ -23,17 +23,18 @@ Run the app
 flask run
 ```
 
-Running the app with unicorn use the
-`run.sh` shell script
+Running the app with gunicorn: use the
+`run.sh` shell script. The database is created on first
+run only, so restarts don't wipe stored data.
 
 ## REST API
 
 Insert data into db
 
-|Method| Endpoint            |
-|------|---------------------|
-|POST  | /dropme             |
-| GET | /retrieve/{path_id} |
+| Method | Endpoint            |
+|--------|---------------------|
+| POST   | /drop/dropme        |
+| GET    | /drop/retrieve/{path_id} |
 
 Example:
 
@@ -60,7 +61,6 @@ curl --location --request GET 'http://127.0.0.1:5000/drop/retrieve/d540340721454
 ```
 
 Returned decrypted data
-
 ```json
 {
     "data": "Hello",
@@ -81,4 +81,3 @@ Run in docker
 ```shell
 docker run -p 9090:8080 dead-drop
 ```
-
